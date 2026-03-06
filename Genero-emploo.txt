@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El desarrollo también tiene género · BCIE 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1a2e4a;--rosa:#d63f6e;--rosa-med:#e06690;--rosa-pal:#f5c6d6;--rosa-suave:#fdf0f4;--gris:#8a9ab0;--gris-cl:#e8edf3;--linea:#dde3ec;--blanco:#fff;--crema:#f8f9fb}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--crema);font-family:'IBM Plex Sans',sans-serif;color:var(--azul);display:flex;justify-content:center;padding:40px 16px}
+.page{width:760px;max-width:100%;background:var(--blanco);border:1px solid var(--linea);box-shadow:0 2px 32px rgba(26,46,74,.08)}
+/* HEADER */
+.hdr{background:var(--azul);padding:44px 52px 36px;border-bottom:3px solid var(--rosa)}
+.kicker{font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--rosa-med);margin-bottom:12px}
+.hdr h1{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:4px}
+.hdr h1 em{color:var(--rosa-med);font-style:italic}
+.hdr h2{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:rgba(255,255,255,.5);margin-bottom:12px}
+.hdr p{font-size:11px;color:rgba(255,255,255,.38);font-weight:300;line-height:1.6}
+/* GANCHO */
+.gancho{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--linea)}
+.gi{padding:28px 40px;border-right:1px solid var(--linea)}
+.gi:last-of-type{border-right:none}
+.gnum{font-family:'Playfair Display',serif;font-size:68px;font-weight:900;color:var(--rosa);line-height:1;margin-bottom:8px}
+.gdesc{font-size:12px;line-height:1.55;max-width:170px}
+.gnota{font-size:10px;color:var(--gris);margin-top:6px}
+.gbrecha{grid-column:1/-1;padding:9px 40px;background:var(--rosa-suave);border-top:1px solid var(--rosa-pal);font-size:11px;font-weight:600;color:var(--rosa);text-align:center}
+/* SECCIONES */
+.sec{padding:36px 52px;border-bottom:1px solid var(--linea)}
+.sec-k{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--rosa);margin-bottom:4px}
+.sec h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:28px;line-height:1.3}
+/* SILUETAS */
+.sils{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;margin-bottom:32px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:7px}
+.sp{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;line-height:1}
+.sp.a{color:var(--rosa)} .sp.b{color:var(--rosa-med)} .sp.c{color:var(--gris)}
+.sn{font-size:10px;font-weight:600;text-align:center;line-height:1.35}
+.sc{font-size:9px;color:var(--gris);text-align:center;line-height:1.35;max-width:110px}
+/* BARRAS */
+.bars{display:flex;flex-direction:column;gap:9px}
+.br{display:grid;grid-template-columns:185px 1fr 40px;align-items:center;gap:10px}
+.bl{font-size:11px;font-weight:500;text-align:right;line-height:1.3}
+.bt{height:8px;background:var(--gris-cl);border-radius:4px;overflow:hidden}
+.bf{height:100%;border-radius:4px;background:var(--rosa)}
+.bn{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--rosa)}
+.bn.g{color:var(--gris)}
+/* RD */
+.rds{padding:36px 52px;background:var(--crema);border-bottom:1px solid var(--linea)}
+.rds h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:3px}
+.rsub{font-size:11px;color:var(--gris);margin-bottom:24px}
+.rcomp{display:grid;grid-template-columns:1fr 72px 1fr;align-items:center}
+.rcol{display:flex;flex-direction:column;align-items:center;gap:9px;padding:20px 16px;background:var(--blanco);border:1px solid var(--linea)}
+.rcol.iz{border-right:none;border-radius:4px 0 0 4px}
+.rcol.de{border-left:none;border-radius:0 4px 4px 0}
+.rpa{font-family:'Playfair Display',serif;font-size:50px;font-weight:900;color:var(--rosa);line-height:1}
+.rpb{font-family:'Playfair Display',serif;font-size:50px;font-weight:900;color:var(--gris);line-height:1}
+.rprom{font-size:9px;font-weight:600;color:var(--rosa);letter-spacing:1.5px;text-transform:uppercase}
+.rn{font-size:11px;font-weight:600;text-align:center;line-height:1.4}
+.rs{font-size:10px;color:var(--gris);text-align:center;line-height:1.4}
+.vsep{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:100%}
+.vst{font-family:'Playfair Display',serif;font-size:16px;color:var(--azul);opacity:.2;font-weight:700}
+.vsl{width:1px;height:70px;background:var(--linea)}
+.vsb{font-size:9px;color:var(--gris);letter-spacing:1px;writing-mode:vertical-rl;text-transform:uppercase}
+.rnota{margin-top:12px;font-size:11px;color:var(--gris);text-align:center;font-style:italic}
+/* METRO */
+.metro{padding:36px 52px;border-bottom:1px solid var(--linea);display:grid;grid-template-columns:140px 1fr;gap:36px;align-items:center}
+.mv{display:flex;flex-direction:column;align-items:center;gap:7px}
+.mp{font-family:'Playfair Display',serif;font-size:50px;font-weight:900;color:var(--rosa);line-height:1}
+.me{font-size:10px;color:var(--gris);text-align:center}
+.mc .sec-k{margin-bottom:5px}
+.mc h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:3px}
+.mc h4{font-size:12px;font-weight:400;color:var(--gris);margin-bottom:16px}
+.mps{display:flex;flex-direction:column;gap:7px}
+.mpr{display:flex;align-items:flex-start;gap:9px}
+.mdo{width:5px;height:5px;border-radius:50%;background:var(--rosa);flex-shrink:0;margin-top:5px}
+.mtx{font-size:11px;line-height:1.55}
+/* CITA */
+.cita{padding:28px 52px;border-left:3px solid var(--rosa);border-bottom:1px solid var(--linea);margin:0}
+.cita p{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--azul);line-height:1.75}
+.cita strong{color:var(--rosa);font-style:normal}
+/* PIE */
+.pie{padding:16px 52px;background:var(--azul);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.pf{font-size:10px;color:rgba(255,255,255,.42);line-height:1.7}
+.pf strong{color:rgba(255,255,255,.68)}
+.pc{font-size:10px;color:rgba(255,255,255,.28);text-align:right;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="hdr">
+  <h1>El desarrollo también<br>tiene <em>género</em></h1>
+  <h2>Lo que muestran los proyectos de inversión</h2>
+  <p>Empleo femenino en proyectos de financiamiento al desarrollo &nbsp;·&nbsp; Análisis de 225 proyectos activos en 11 países</p>
+</div>
+
+<!-- GANCHO -->
+<div class="gancho">
+  <div class="gi">
+    <div class="gnum">51%</div>
+    <div class="gdesc">de los empleos en proyectos de <strong>intermediación financiera</strong> van a mujeres</div>
+    <div class="gnota">Promedio regional · 120 proyectos</div>
+  </div>
+  <div class="gi">
+    <div class="gnum" style="color:var(--gris)">25%</div>
+    <div class="gdesc">de los empleos en proyectos de <strong>energía</strong> van a mujeres</div>
+    <div class="gnota">Hidroeléctricas, gasoductos y redes</div>
+  </div>
+  <div class="gbrecha">▲ Brecha de 26 puntos porcentuales entre sectores</div>
+</div>
+
+<!-- SECCIÓN 2: SECTORES -->
+<div class="sec">
+  <div class="sec-k">El patrón regional</div>
+  <h3>El sector predice el empleo femenino</h3>
+
+  <div class="sils">
+
+    <!-- SILUETA: cabeza círculo · torso rect · brazos rectos · falda triángulo · piernas rectas -->
+    <!-- viewBox 0 0 60 152 | total útil 152px -->
+
+    <!-- 51% -->
+    <div class="sw">
+      <div class="sp a">51%</div>
+      <svg viewBox="0 0 60 152" width="62" height="158" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="s1">
+          <circle cx="30" cy="10" r="9"/>
+          <rect x="26" y="19" width="8" height="6"/>
+          <rect x="8" y="26" width="14" height="7" rx="3"/>
+          <rect x="38" y="26" width="14" height="7" rx="3"/>
+          <rect x="20" y="25" width="20" height="20"/>
+          <path d="M15 45 L45 45 L51 88 L9 88 Z"/>
+          <rect x="16" y="88" width="11" height="60" rx="4"/>
+          <rect x="33" y="88" width="11" height="60" rx="4"/>
+        </clipPath></defs>
+        <circle cx="30" cy="10" r="9" fill="#f5c6d6"/>
+        <rect x="26" y="19" width="8" height="6" fill="#f5c6d6"/>
+        <rect x="8" y="26" width="14" height="7" rx="3" fill="#f5c6d6"/>
+        <rect x="38" y="26" width="14" height="7" rx="3" fill="#f5c6d6"/>
+        <rect x="20" y="25" width="20" height="20" fill="#f5c6d6"/>
+        <path d="M15 45 L45 45 L51 88 L9 88 Z" fill="#f5c6d6"/>
+        <rect x="16" y="88" width="11" height="60" rx="4" fill="#f5c6d6"/>
+        <rect x="33" y="88" width="11" height="60" rx="4" fill="#f5c6d6"/>
+        <rect x="0" y="74" width="60" height="78" fill="#d63f6e" clip-path="url(#s1)"/>
+      </svg>
+      <div class="sn">Intermediación<br>Financiera</div>
+      <div class="sc">crédito a bancos y cooperativas MIPYMES</div>
+    </div>
+
+    <!-- 41% -->
+    <div class="sw">
+      <div class="sp b">41%</div>
+      <svg viewBox="0 0 60 152" width="62" height="158" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="s2">
+          <circle cx="30" cy="10" r="9"/>
+          <rect x="26" y="19" width="8" height="6"/>
+          <rect x="8" y="26" width="14" height="7" rx="3"/>
+          <rect x="38" y="26" width="14" height="7" rx="3"/>
+          <rect x="20" y="25" width="20" height="20"/>
+          <path d="M15 45 L45 45 L51 88 L9 88 Z"/>
+          <rect x="16" y="88" width="11" height="60" rx="4"/>
+          <rect x="33" y="88" width="11" height="60" rx="4"/>
+        </clipPath></defs>
+        <circle cx="30" cy="10" r="9" fill="#f5c6d6"/>
+        <rect x="26" y="19" width="8" height="6" fill="#f5c6d6"/>
+        <rect x="8" y="26" width="14" height="7" rx="3" fill="#f5c6d6"/>
+        <rect x="38" y="26" width="14" height="7" rx="3" fill="#f5c6d6"/>
+        <rect x="20" y="25" width="20" height="20" fill="#f5c6d6"/>
+        <path d="M15 45 L45 45 L51 88 L9 88 Z" fill="#f5c6d6"/>
+        <rect x="16" y="88" width="11" height="60" rx="4" fill="#f5c6d6"/>
+        <rect x="33" y="88" width="11" height="60" rx="4" fill="#f5c6d6"/>
+        <rect x="0" y="89" width="60" height="63" fill="#d63f6e" opacity=".8" clip-path="url(#s2)"/>
+      </svg>
+      <div class="sn">Desarrollo<br>Humano</div>
+      <div class="sc">salud, educación e infraestructura social</div>
+    </div>
+
+    <!-- 30% -->
+    <div class="sw">
+      <div class="sp c">30%</div>
+      <svg viewBox="0 0 60 152" width="62" height="158" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="s3">
+          <circle cx="30" cy="10" r="9"/>
+          <rect x="26" y="19" width="8" height="6"/>
+          <rect x="8" y="26" width="14" height="7" rx="3"/>
+          <rect x="38" y="26" width="14" height="7" rx="3"/>
+          <rect x="20" y="25" width="20" height="20"/>
+          <path d="M15 45 L45 45 L51 88 L9 88 Z"/>
+          <rect x="16" y="88" width="11" height="60" rx="4"/>
+          <rect x="33" y="88" width="11" height="60" rx="4"/>
+        </clipPath></defs>
+        <circle cx="30" cy="10" r="9" fill="#e8edf3"/>
+        <rect x="26" y="19" width="8" height="6" fill="#e8edf3"/>
+        <rect x="8" y="26" width="14" height="7" rx="3" fill="#e8edf3"/>
+        <rect x="38" y="26" width="14" height="7" rx="3" fill="#e8edf3"/>
+        <rect x="20" y="25" width="20" height="20" fill="#e8edf3"/>
+        <path d="M15 45 L45 45 L51 88 L9 88 Z" fill="#e8edf3"/>
+        <rect x="16" y="88" width="11" height="60" rx="4" fill="#e8edf3"/>
+        <rect x="33" y="88" width="11" height="60" rx="4" fill="#e8edf3"/>
+        <rect x="0" y="106" width="60" height="46" fill="#d63f6e" opacity=".55" clip-path="url(#s3)"/>
+      </svg>
+      <div class="sn">Infraestructura<br>Productiva</div>
+      <div class="sc">carreteras, puertos y obras viales</div>
+    </div>
+
+    <!-- 25% -->
+    <div class="sw">
+      <div class="sp c">25%</div>
+      <svg viewBox="0 0 60 152" width="62" height="158" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="s4">
+          <circle cx="30" cy="10" r="9"/>
+          <rect x="26" y="19" width="8" height="6"/>
+          <rect x="8" y="26" width="14" height="7" rx="3"/>
+          <rect x="38" y="26" width="14" height="7" rx="3"/>
+          <rect x="20" y="25" width="20" height="20"/>
+          <path d="M15 45 L45 45 L51 88 L9 88 Z"/>
+          <rect x="16" y="88" width="11" height="60" rx="4"/>
+          <rect x="33" y="88" width="11" height="60" rx="4"/>
+        </clipPath></defs>
+        <circle cx="30" cy="10" r="9" fill="#e8edf3"/>
+        <rect x="26" y="19" width="8" height="6" fill="#e8edf3"/>
+        <rect x="8" y="26" width="14" height="7" rx="3" fill="#e8edf3"/>
+        <rect x="38" y="26" width="14" height="7" rx="3" fill="#e8edf3"/>
+        <rect x="20" y="25" width="20" height="20" fill="#e8edf3"/>
+        <path d="M15 45 L45 45 L51 88 L9 88 Z" fill="#e8edf3"/>
+        <rect x="16" y="88" width="11" height="60" rx="4" fill="#e8edf3"/>
+        <rect x="33" y="88" width="11" height="60" rx="4" fill="#e8edf3"/>
+        <rect x="0" y="114" width="60" height="38" fill="#8a9ab0" opacity=".65" clip-path="url(#s4)"/>
+      </svg>
+      <div class="sn">Energía</div>
+      <div class="sc">hidroeléctricas, gasoductos y redes</div>
+    </div>
+
+  </div>
+
+  <!-- BARRAS -->
+  <div class="bars">
+    <div class="br"><div class="bl">Intermediación Financiera</div><div class="bt"><div class="bf" style="width:51%"></div></div><div class="bn">51%</div></div>
+    <div class="br"><div class="bl">Desarrollo Humano</div><div class="bt"><div class="bf" style="width:41%;opacity:.8"></div></div><div class="bn" style="opacity:.8">41%</div></div>
+    <div class="br"><div class="bl">Desarrollo Rural y Medio Ambiente</div><div class="bt"><div class="bf" style="width:33%;opacity:.6"></div></div><div class="bn" style="opacity:.6">33%</div></div>
+    <div class="br"><div class="bl">Infraestructura Productiva</div><div class="bt"><div class="bf" style="width:30%;opacity:.45"></div></div><div class="bn" style="opacity:.45">30%</div></div>
+    <div class="br"><div class="bl">Energía</div><div class="bt"><div class="bf" style="width:25%;background:var(--gris)"></div></div><div class="bn g">25%</div></div>
+  </div>
+</div>
+
+<!-- SECCIÓN 3: RD -->
+<div class="rds">
+  <div class="sec-k">República Dominicana</div>
+  <h3>El patrón también se confirma</h3>
+  <p class="rsub">Porcentaje de empleos fijos para mujeres · meta planificada ex-ante</p>
+  <div class="rcomp">
+
+    <div class="rcol iz">
+      <svg viewBox="0 0 60 152" width="68" height="172" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="rd1">
+          <circle cx="30" cy="10" r="9"/>
+          <rect x="26" y="19" width="8" height="6"/>
+          <rect x="8" y="26" width="14" height="7" rx="3"/>
+          <rect x="38" y="26" width="14" height="7" rx="3"/>
+          <rect x="20" y="25" width="20" height="20"/>
+          <path d="M15 45 L45 45 L51 88 L9 88 Z"/>
+          <rect x="16" y="88" width="11" height="60" rx="4"/>
+          <rect x="33" y="88" width="11" height="60" rx="4"/>
+        </clipPath>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d63f6e"/><stop offset="100%" stop-color="#e06690"/>
+        </linearGradient></defs>
+        <circle cx="30" cy="10" r="9" fill="#f5c6d6"/>
+        <rect x="26" y="19" width="8" height="6" fill="#f5c6d6"/>
+        <rect x="8" y="26" width="14" height="7" rx="3" fill="#f5c6d6"/>
+        <rect x="38" y="26" width="14" height="7" rx="3" fill="#f5c6d6"/>
+        <rect x="20" y="25" width="20" height="20" fill="#f5c6d6"/>
+        <path d="M15 45 L45 45 L51 88 L9 88 Z" fill="#f5c6d6"/>
+        <rect x="16" y="88" width="11" height="60" rx="4" fill="#f5c6d6"/>
+        <rect x="33" y="88" width="11" height="60" rx="4" fill="#f5c6d6"/>
+        <!-- 56%: 152*0.56=85 → y=67 -->
+        <rect x="0" y="67" width="60" height="85" fill="url(#g1)" clip-path="url(#rd1)"/>
+      </svg>
+      <div class="rpa">56%</div>
+      <div class="rprom">promedio</div>
+      <div class="rn">Líneas globales de crédito<br>Banco Popular · Banreservas</div>
+      <div class="rs">Intermediación Financiera<br>59% y 53% respectivamente</div>
+    </div>
+
+    <div class="vsep">
+      <div class="vst">vs</div>
+      <div class="vsl"></div>
+      <div class="vsb">41 puntos</div>
+    </div>
+
+    <div class="rcol de">
+      <svg viewBox="0 0 60 152" width="68" height="172" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="rd2">
+          <circle cx="30" cy="10" r="9"/>
+          <rect x="26" y="19" width="8" height="6"/>
+          <rect x="8" y="26" width="14" height="7" rx="3"/>
+          <rect x="38" y="26" width="14" height="7" rx="3"/>
+          <rect x="20" y="25" width="20" height="20"/>
+          <path d="M15 45 L45 45 L51 88 L9 88 Z"/>
+          <rect x="16" y="88" width="11" height="60" rx="4"/>
+          <rect x="33" y="88" width="11" height="60" rx="4"/>
+        </clipPath></defs>
+        <circle cx="30" cy="10" r="9" fill="#e8edf3"/>
+        <rect x="26" y="19" width="8" height="6" fill="#e8edf3"/>
+        <rect x="8" y="26" width="14" height="7" rx="3" fill="#e8edf3"/>
+        <rect x="38" y="26" width="14" height="7" rx="3" fill="#e8edf3"/>
+        <rect x="20" y="25" width="20" height="20" fill="#e8edf3"/>
+        <path d="M15 45 L45 45 L51 88 L9 88 Z" fill="#e8edf3"/>
+        <rect x="16" y="88" width="11" height="60" rx="4" fill="#e8edf3"/>
+        <rect x="33" y="88" width="11" height="60" rx="4" fill="#e8edf3"/>
+        <!-- 15%: 152*0.15=23 → y=129 -->
+        <rect x="0" y="129" width="60" height="23" fill="#8a9ab0" opacity=".75" clip-path="url(#rd2)"/>
+      </svg>
+      <div class="rpb">15%</div>
+      <div class="rn">Obras Complementarias<br>Presa Montegrande</div>
+      <div class="rs">Energía / Desarrollo Rural<br>US$ 237 MM</div>
+    </div>
+
+  </div>
+  <p class="rnota">41 puntos de diferencia entre ambos proyectos</p>
+</div>
+
+<!-- SECCIÓN 4: METRO -->
+<div class="metro">
+  <div class="mv">
+    <svg viewBox="0 0 60 152" width="76" height="192" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="sm">
+        <circle cx="30" cy="10" r="9"/>
+        <rect x="26" y="19" width="8" height="6"/>
+        <rect x="8" y="26" width="14" height="7" rx="3"/>
+        <rect x="38" y="26" width="14" height="7" rx="3"/>
+        <rect x="20" y="25" width="20" height="20"/>
+        <path d="M15 45 L45 45 L51 88 L9 88 Z"/>
+        <rect x="16" y="88" width="11" height="60" rx="4"/>
+        <rect x="33" y="88" width="11" height="60" rx="4"/>
+      </clipPath>
+      <linearGradient id="gm" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#d63f6e"/><stop offset="100%" stop-color="#e06690"/>
+      </linearGradient></defs>
+      <circle cx="30" cy="10" r="9" fill="#f5c6d6"/>
+      <rect x="26" y="19" width="8" height="6" fill="#f5c6d6"/>
+      <rect x="8" y="26" width="14" height="7" rx="3" fill="#f5c6d6"/>
+      <rect x="38" y="26" width="14" height="7" rx="3" fill="#f5c6d6"/>
+      <rect x="20" y="25" width="20" height="20" fill="#f5c6d6"/>
+      <path d="M15 45 L45 45 L51 88 L9 88 Z" fill="#f5c6d6"/>
+      <rect x="16" y="88" width="11" height="60" rx="4" fill="#f5c6d6"/>
+      <rect x="33" y="88" width="11" height="60" rx="4" fill="#f5c6d6"/>
+      <!-- 53%: 152*0.53=81 → y=71 -->
+      <rect x="0" y="71" width="60" height="81" fill="url(#gm)" clip-path="url(#sm)"/>
+    </svg>
+    <!-- Ícono metro/tren -->
+    <svg viewBox="0 0 80 40" width="80" height="40" xmlns="http://www.w3.org/2000/svg">
+      <!-- cuerpo del tren -->
+      <rect x="4" y="6" width="72" height="24" rx="5" fill="none" stroke="#d63f6e" stroke-width="2"/>
+      <!-- ventanas -->
+      <rect x="10" y="11" width="12" height="9" rx="2" fill="none" stroke="#d63f6e" stroke-width="1.5"/>
+      <rect x="27" y="11" width="12" height="9" rx="2" fill="none" stroke="#d63f6e" stroke-width="1.5"/>
+      <rect x="44" y="11" width="12" height="9" rx="2" fill="none" stroke="#d63f6e" stroke-width="1.5"/>
+      <rect x="61" y="11" width="10" height="9" rx="2" fill="none" stroke="#d63f6e" stroke-width="1.5"/>
+      <!-- ruedas -->
+      <circle cx="18" cy="33" r="5" fill="none" stroke="#d63f6e" stroke-width="2"/>
+      <circle cx="62" cy="33" r="5" fill="none" stroke="#d63f6e" stroke-width="2"/>
+      <!-- riel -->
+      <line x1="0" y1="39" x2="80" y2="39" stroke="#d63f6e" stroke-width="1.5" stroke-dasharray="4,3" opacity=".4"/>
+    </svg>
+    <div class="mp">53%</div>
+    <div class="me">empleos para mujeres</div>
+  </div>
+  <div class="mc">
+    <div class="sec-k">La excepción al patrón</div>
+    <h3>Metro de Santo Domingo</h3>
+    <h4>Línea 2C · Servicios para la Competitividad · US$ 250 MM</h4>
+    <div class="mps">
+      <div class="mpr"><div class="mdo"></div><div class="mtx">Igual proporción de empleo femenino que los proyectos financieros</div></div>
+      <div class="mpr"><div class="mdo"></div><div class="mtx">Genera empleo operativo permanente: trenes, estaciones, atención al usuario</div></div>
+      <div class="mpr"><div class="mdo"></div><div class="mtx">Demuestra que la brecha sectorial depende del diseño del proyecto</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CITA -->
+<div class="cita">
+  <p>"El Metro de Santo Domingo demuestra que la brecha sectorial no es inevitable: <strong>cuando el diseño del proyecto lo contempla, la infraestructura también puede generar empleo femenino.</strong>"</p>
+</div>
+
+<!-- PIE -->
+<div class="pie">
+  <div class="pf"><strong>Fuente:</strong> Plataforma de Datos Abiertos del BCIE<br>Dataset: operaciones_indicadores_producto_efecto.csv &nbsp;·&nbsp; Análisis propio a partir de 225 proyectos en 11 países</div>
+</div>
+
+</div>
+</body>
+</html>
